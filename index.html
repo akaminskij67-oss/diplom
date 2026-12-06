@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дипломный проект | Веб-дизайн</title>
+    <!-- Google Fonts для современного вида -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконок (бесплатная версия) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== СБРОС И БАЗОВЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f9fafc;
+            color: #1e1e2f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Плавные тени и скругления */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== ШАПКА / НАВИГАЦИЯ ========== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+            color: #2d2d44;
+        }
+
+        .logo span {
+            color: #5e5ce6;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3a3a4e;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #5e5ce6;
+        }
+
+        .btn-outline {
+            border: 1.5px solid #5e5ce6;
+            padding: 10px 22px;
+            border-radius: 40px;
+            color: #5e5ce6 !important;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #5e5ce6;
+            color: white !important;
+            box-shadow: 0 8px 18px rgba(94, 92, 230, 0.25);
+        }
+
+        /* ========== ГЛАВНЫЙ ЭКРАН (HERO) ========== */
+        .hero {
+            padding: 80px 0 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #e9e8ff;
+            color: #5e5ce6;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 8px 18px;
+            border-radius: 40px;
+            margin-bottom: 28px;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            color: #1e1e2f;
+            margin-bottom: 24px;
+        }
+
+        .hero-highlight {
+            color: #5e5ce6;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: rgba(94, 92, 230, 0.15);
+            border-radius: 6px;
+            z-index: -1;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #5a5a6e;
+            max-width: 540px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #5e5ce6;
+            color: white;
+            padding: 14px 34px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 12px 24px -8px rgba(94, 92, 230, 0.4);
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #4b49d6;
+            transform: translateY(-2px);
+            box-shadow: 0 18px 30px -8px rgba(94, 92, 230, 0.5);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2d2d44;
+            padding: 14px 34px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border: 1px solid #e0e0e8;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: #5e5ce6;
+            color: #5e5ce6;
+            background: #fafaff;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #ffffff, #f3f2fe);
+            border-radius: 40px;
+            padding: 20px;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.1);
+        }
+
+        .mockup {
+            width: 100%;
+            background: #1e1e2f;
+            border-radius: 30px;
+            padding: 16px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        .mockup-screen {
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 320px;
+        }
+
+        .mockup-header {
+            display: flex;
+            padding: 12px 16px;
+            background: #f7f7fc;
+            gap: 8px;
+        }
+
+        .mockup-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+        }
+
+        .mockup-dot:nth-child(1) { background: #ff6b6b; }
+        .mockup-dot:nth-child(2) { background: #feca57; }
+        .mockup-dot:nth-child(3) { background: #48dbfb; }
+
+        .mockup-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mockup-bar {
+            height: 20px;
+            background: #e9e9f2;
+            border-radius: 10px;
+            width: 80%;
+        }
+
+        .mockup-bar.short {
+            width: 50%;
+        }
+
+        .mockup-bar.medium {
+            width: 65%;
+        }
+
+        .mockup-bar.accent {
+            background: #5e5ce6;
+            width: 40%;
+            opacity: 0.8;
+        }
+
+        /* ========== СЕКЦИЯ С ПРОЕКТАМИ ========== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-subtitle {
+            color: #5e5ce6;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: #1e1e2f;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 24px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0f0f8;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 50px -12px rgba(94, 92, 230, 0.15);
+            border-color: rgba(94, 92, 230, 0.2);
+        }
+
+        .project-icon {
+            width: 54px;
+            height: 54px;
+            background: #f0efff;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5e5ce6;
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1e1e2f;
+        }
+
+        .project-card p {
+            color: #6b6b80;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .tag {
+            background: #f5f5fc;
+            color: #4a4a62;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* ========== БЛОК "О ДИПЛОМЕ" ========== */
+        .about-section {
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 70px 60px;
+            margin-bottom: 100px;
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f0f0f8;
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1.2;
+        }
+
+        .about-text h2 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            color: #1e1e2f;
+        }
+
+        .about-text p {
+            color: #5a5a6e;
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+            font-weight: 500;
+            color: #2d2d44;
+        }
+
+        .features-list i {
+            color: #5e5ce6;
+            background: #e9e8ff;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 16px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-stats {
+            flex: 0.8;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: #f8f7ff;
+            border-radius: 24px;
+            padding: 28px 20px;
+            text-align: center;
+            border: 1px solid #eceafd;
+        }
+
+        .stat-number {
+            font-size: 38px;
+            font-weight: 700;
+            color: #5e5ce6;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #5a5a6e;
+            font-weight: 500;
+        }
+
+        /* ========== ФУТЕР ========== */
+        footer {
+            border-top: 1px solid #eaeaf2;
+            padding: 40px 0;
+            margin-top: 40px;
+            text-align: center;
+            color: #7a7a8e;
+            font-size: 15px;
+        }
+
+        footer i {
+            color: #5e5ce6;
+            margin: 0 4px;
+        }
+
+        /* ========== АДАПТИВНОСТЬ ========== */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 46px;
+            }
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-section {
+                flex-direction: column;
+                padding: 50px 40px;
+            }
+            .about-stats {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                flex-direction: column;
+                padding: 50px 0 70px;
+                text-align: center;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 38px;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 32px;
+            }
+            .about-section {
+                padding: 40px 24px;
+                border-radius: 30px;
+            }
+            .about-text h2 {
+                font-size: 28px;
+            }
+            .hero-visual {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== НАВИГАЦИЯ ========== -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo">Web<span>Diploma</span></div>
+            <nav class="nav-links">
+                <a href="#">Главная</a>
+                <a href="#">Проекты</a>
+                <a href="#">О дипломе</a>
+                <a href="#" class="btn-outline">Связаться</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ========== ГЛАВНЫЙ ЭКРАН ========== -->
+        <section class="hero container">
+            <div class="hero-content">
+                <span class="hero-badge">🎓 Дипломная работа · Веб-дизайн</span>
+                <h1>Создаём <span class="hero-highlight">цифровые</span> продукты с характером</h1>
+                <p>Демонстрационный сайт, разработанный в рамках дипломного проекта. Современный UI/UX, адаптивная верстка, внимание к деталям.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary"><i class="fas fa-arrow-down"></i> Смотреть проекты</a>
+                    <a href="#" class="btn-secondary"><i class="fas fa-file-alt"></i> Скачать PDF</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="mockup">
+                    <div class="mockup-screen">
+                        <div class="mockup-header">
+                            <div class="mockup-dot"></div>
+                            <div class="mockup-dot"></div>
+                            <div class="mockup-dot"></div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-bar accent"></div>
+                            <div class="mockup-bar"></div>
+                            <div class="mockup-bar medium"></div>
+                            <div class="mockup-bar short"></div>
+                            <div class="mockup-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ПРОЕКТЫ ========== -->
+        <section class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Портфолио</div>
+                <h2 class="section-title">Ключевые работы</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3>Редизайн лендинга</h3>
+                    <p>Обновление визуального стиля, повышение конверсии и адаптация под мобильные устройства.</p>
+                    <div class="project-tags">
+                        <span class="tag">UI/UX</span>
+                        <span class="tag">Figma</span>
+                        <span class="tag">Адаптив</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Мобильное приложение</h3>
+                    <p>Прототипирование и дизайн интерфейса для приложения доставки еды с тёмной темой.</p>
+                    <div class="project-tags">
+                        <span class="tag">Прототип</span>
+                        <span class="tag">Дизайн-система</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Аналитическая панель</h3>
+                    <p>Создание дашборда для визуализации данных с интерактивными графиками и виджетами.</p>
+                    <div class="project-tags">
+                        <span class="tag">Веб-дизайн</span>
+                        <span class="tag">HTML/CSS</span>
+                        <span class="tag">JS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== О ДИПЛОМЕ ========== -->
+        <section class="container">
+            <div class="about-section">
+                <div class="about-text">
+                    <h2>О дипломном проекте</h2>
+                    <p>Цель работы — разработка современного веб-сайта с продуманным пользовательским опытом и адаптивной версткой. В процессе использовались актуальные инструменты и методологии дизайна.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Полностью адаптивная верстка под все устройства</li>
+                        <li><i class="fas fa-check"></i> Соблюдение принципов доступности (WCAG)</li>
+                        <li><i class="fas fa-check"></i> Оптимизация загрузки и семантическая разметка</li>
+                        <li><i class="fas fa-check"></i> Анимации и микро-взаимодействия</li>
+                    </ul>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Адаптивность</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3+</div>
+                        <div class="stat-label">Проекта</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">Экранов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">A+</div>
+                        <div class="stat-label">Оценка</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== ФУТЕР ========== -->
+    <footer>
+        <div class="container">
+            <p>Дипломный проект по веб-дизайну · 2026 · Сделано с <i class="fas fa-heart"></i> для портфолио</p>
+        </div>
+    </footer>
+
+</body>
+</html>
